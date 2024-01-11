@@ -1,4 +1,3 @@
-# GreenpOfferwall SDK (v3) For Android 연동 가이드
 ##  바로가기
 1. [build.gradle 설정](#chapter-1)
 2. [AndroidManifest.xml 설정](#chapter-2)
