@@ -200,7 +200,6 @@ UAdBanner uAdBanner = new UAdBanner(AFActivity.this, "Your Ad Code", new UBanne
     }  
 });  
 uAdBanner.load();  
-ubanner_container.addView(uAdBanner);
 ```
 
 ### 전면 호출
