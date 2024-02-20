@@ -40,8 +40,7 @@ SDK를 사용할 수 없습니다.
 <uses-permission android:name="android.permission.INTERNET"/> 
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/> 
 <uses-permission android:name="com.google.android.gms.permission.AD_ID"/> 
-<!-- CS 첨부파일 등록을 위해 외부 파일 접근권한이 필요합니다. api level에 따라 선택해서 선언해주세요. --> 
-<!-- targetSdk 32 이하 --> 
+<!-- CS 첨부파일 등록을 위해 외부 파일 접근권한이 필요합니다. api level에 따라 선택해서 선언해주세요. --> <!-- targetSdk 32 이하 --> 
 <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/> 
 <!-- targetSdk 33 이상 --> <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
 ```
@@ -66,6 +65,16 @@ SDK를 사용할 수 없습니다.
 <domain includeSubdomains="true">decaffeine.net</domain> 
 <domain includeSubdomains="true">adboost.co.kr</domain>
 ```
+
+### Application ID 설정 
+구글 광고 호출을 위한 Application ID을 application 태그 내부에 작성하여주세요.
+(앱별 Application ID를 Adforus 운영팀에 문의해주세요.)
+```xml
+<application>
+...
+<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="Your Admob Application ID"/>
+</application>
+``` 
 
 ## 3. Proguard 설정 <a id="chapter-3"></a>
 
@@ -125,7 +134,7 @@ builder.useGreenpFontStyle(boolean use);
 
 ## 5. SDK 사용법 <a id="chapter-5"></a>
 
-### Offerwall 호출
+## Offerwall 호출
 
 Greenp Offerwall Activity 를 호출합니다.
 ```java
@@ -170,6 +179,146 @@ interface OnRequestBannerListener.onResult(boolean result, String errMsg, Greenp
 * */
 class GreenpBanner
 ```
+<br>
+
+## 구글 광고 호출
+
+### 배너 호출
+```java
+UAdBanner uAdBanner = new UAdBanner(AFActivity.this, "Your Ad Code", new UBannerListener(){  
+    @Override  
+  public void onLoaded(View view) {  
+        ubanner_container.addView(view, ubanner_container.getLayoutParams());  
+    }  
+  
+    @Override  
+  public void onLoadFail(String s) {  
+    }  
+  
+    @Override  
+  public void onClick() {  
+    }  
+});  
+uAdBanner.load();  
+ubanner_container.addView(uAdBanner);
+```
+
+### 전면 호출
+전면형 광고를 로드합니다.  광고 요청 Ad code는 Adforus 운영팀에 문의하세요.
+```java
+UAdInterstitial interstitial = new UAdInterstitial(AFActivity.this, "Your Ad Code", new UInterstitialListener() {  
+    @Override  
+    public void onLoaded() {  
+		 // 로드 콜백 이후 광고 Show 메소드 동작
+    }  
+  
+    @Override  
+    public void onFailed(String s) {  
+  
+    }  
+  
+    @Override  
+    public void onShow() {  
+    
+    }  
+  
+    @Override  
+    public void onClick() {  
+  
+    }  
+  
+    @Override  
+    public void onComplete() {  
+  
+    }  
+});  
+interstitial.load();  
+```
+UInterstitialListener  콜백 함수인 onLoaded()이 호출되면 광고가 정상 로드 되었음을 의미합니다.  이후 로드 된 광고를 show() 메소드로 노출 시킵니다.
+```java
+interstitial.show();  
+```
+
+### 보상 호출
+보상형 광고를 로드합니다.  광고 요청 Ad code는 Adforus 운영팀에 문의하세요.
+```java
+UAdReward reward = new UAdReward(AFActivity.this, "Your Ad Code", new URewardListener() {  
+    @Override  
+    public void onLoaded() {  
+    }  
+  
+    @Override  
+    public void onFailed(String s) {  
+    
+    }  
+  
+    @Override  
+    public void onShow() {  
+  
+    }  
+  
+    @Override  
+    public void onClick() {  
+      
+    }  
+  
+    @Override  
+    public void onSkip() {  
+  
+    }  
+  
+    @Override  
+    public void onComplete() {  
+  
+    }  
+  
+    @Override  
+    public void onClose() {  
+  
+    }  
+});  
+reward.load();
+```
+URewardListener  콜백 함수인 onLoaded()이 호출되면 광고가 정상 로드 되었음을 의미합니다.  이후 로드 된 광고를 show() 메소드로 노출 시킵니다.
+```java
+reward.show(); 
+```
+
+### 네이티브 광고 호출
+NativeAd형 광고를 로드합니다. 작성하시는 XML 레이아웃 배치에 맞추어 각 광고 요소를 받아옵니다. 광고 요청 Ad code는 Adforus 운영팀에 문의하세요. 
+
+```java
+UAdNative uAdNative = new UAdNative.Builder(AFActivity.this, "Your Ad code", new UAdNativeAdListener(){  
+  
+    @Override  
+    public void onLoaded(View view) {  
+    
+    }  
+  
+    @Override  
+    public void onLoadFail(String s) {  
+    
+    }  
+  
+    @Override  
+    public void onClick() {  
+    
+    }  
+}).setNativeItemID(R.layout.ad_uadnative_item)    
+     .setAdMediaID(R.id.uad_native_main_media) 
+     .setAdAppIconID(R.id.uad_native_icon)  
+     .setAdBodyID(R.id.uad_native_body)  
+     .setAdHeadLineID(R.id.uad_native_headline)  
+     .setAdCallToActionID(R.id.uad_native_action)  
+     .setAdPriceID(R.id.uad_native_price)  
+     .build();  
+  
+uAdNative.load();  
+
+nativead_container.addView(uAdNative);  
+```
+ 다음 사진은 예시로 구성한 xml로 호출한 NativeAd 광고 입니다. <u><b>xml을 필요에 따라 구성</b></U>하고 각 layout 및 Resource Id를  load 전에 설정합니다.
+![NativeAd광고](https://i.imgur.com/L4Sy2Nc.png)
 
 ## 6. 파라미터 콜백 설정 <a id="chapter-6"></a>
 > 광고 참여가 정상적으로 완료된 경우, 매체사에서 등록 하신 콜백 URL로 암호화키를 전송해 드립니다.
