@@ -316,7 +316,7 @@ uAdNative.load();
 
 nativead_container.addView(uAdNative);  
 ```
- 다음 사진은 예시로 구성한 xml로 호출한 NativeAd 광고 입니다. <u><b>xml을 필요에 따라 구성</b></U>하고 각 layout 및 Resource Id를  load 전에 설정합니다.
+ 다음 사진은 예시로 구성한 xml로 호출한 NativeAd 광고 입니다. <u><b>xml을 필요에 따라 구성</b></U>하고 각 layout 및 Resource Id를  load 전에 설정합니다. <br>
 ![NativeAd광고](https://i.imgur.com/L4Sy2Nc.png)
 
 ## 6. 파라미터 콜백 설정 <a id="chapter-6"></a>
