@@ -17,7 +17,7 @@ allprojects {
             url "https://nexus.adforus.com/repository/greenp/"
         }
         maven {  
-		    url 'https://artifact.bytedance.com/repository/pangle/'  
+	    url 'https://artifact.bytedance.com/repository/pangle/'  
 	}
     }
 }
