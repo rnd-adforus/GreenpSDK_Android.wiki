@@ -1,10 +1,16 @@
 ##  바로가기
+0. [Greenp Offerwall Android v3 For Extend](#chapter-0)
 1. [build.gradle 설정](#chapter-1)
 2. [AndroidManifest.xml 설정](#chapter-2)
 3. [Proguard 설정](#chapter-3)
 4. [SDK 초기화](#chapter-4)
 5. [SDK 사용법](#chapter-5)
 6. [콜백 URL 파라미터 설정](#chapter-6)
+
+## 0. Greenp Offerwall Android v3 For Extend 
+Greenp Offerwall Android v3 For Extend은 그린피 오퍼월 광고와 구글 광고(배너, 전면, 리워드, 네이티브)를 모두 지원 받을 수 있는 통합 SDK 서비스입니다.
+그린피 오퍼월 내에서도 다음과 같이 구글 광고가 지원됩니다. <br>
+![그린피 오퍼월 통합 내 구글 광고](https://i.imgur.com/o6phMzJ.png)
 
 ## 1. build.gradle 설정 <a id="chapter-1"></a>
 build.gradle 파일에 아래의 내용을 추가합니다.
