@@ -34,7 +34,7 @@ allprojects {
 dependencies {
     ...
      // 가이드 문서 내 최신버전 참고
-    implementation 'com.adforus.sdk:greenp_v3:3.1.2.0-UAD'
+    implementation 'com.adforus.sdk:greenp_v3:3.1.2.2-UAD'
 }
 ```
 
