@@ -34,6 +34,14 @@ allprojects {
     }
 }
 ```
+ReactNative 프로젝트 > android > app > build.gradle 을 열고 의존성 목록을 추가합니다.
+```groovy
+dependencies {
+    ...
+     // 가이드 문서 내 최신버전 참고
+    implementation 'com.adforus.sdk:greenp_v3:3.1.2'
+}
+```
 ### (2) AndroidManifest.xml 설정<a id="chapter-1-1-2"></a>
 ReactNative 프로젝트 > android > app > src > main > AndroidManifest.xml 파일에 권한 설정을 추가합니다. 개인 식별과 리워드 적립을 위해서는 아래의 권한이 필요합니다. 권한 설정이 되지 않는 경우 SDK를 사용할 수 없습니다.
 ```xml
