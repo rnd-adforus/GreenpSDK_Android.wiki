@@ -1,6 +1,6 @@
 > ReactNative GreenpOfferwall SDK 가이드는 Native로 개발되어 있는 GreenpOfferwall SDK를 ReactNative 환경에서 적용 가능하도록 구성된 샘플 코드 가이드 입니다.
 > 다음의 구현 사항을 준수한 샘플 앱 다운로드 경로로 샘플 코드 적용을 확인 할 수 있습니다.
-[ReactNative - GreenpOfferwall SDK Sample](https://drive.google.com/file/d/1e3R1t0J-CCGwGCWdgEIoaguAcittuMXS/view?usp=sharing)
+[ReactNative - GreenpOfferwall SDK Sample](https://drive.google.com/file/d/1ncuSfbKkNJIZCnGIxNRiWiKsgsaKIxw4/view?usp=drive_link)
 
 ##  바로가기
 1. [platform 별 초기 세팅](#chapter-1)<br>
