@@ -250,7 +250,7 @@ target 'YourProject' do
   config = use_native_modules!
   
   use_frameworks!
-  pod 'GreenPOfferWallExs', '3.1.1.1'
+  pod 'GreenPOfferWallExs', '3.1.2.0'
   
   use_react_native!(
     :path => config[:reactNativePath],
