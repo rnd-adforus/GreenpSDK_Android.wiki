@@ -1,4 +1,5 @@
-> Flutter TO GreenpOfferwall (v3) SDK for Android 지원 가이드는 Native로 개발되어 있는 GreenpOfferwall SDK를 Flutter에 연동하는 개발 코드 작성 가이드 입니다. 
+> Flutter GreenpOfferwall(v3) SDK  지원 가이드는 Native로 개발되어 있는 GreenpOfferwall SDK를 Flutter에 연동하는 <b>개발 코드 작성 가이드<b> 입니다. <br><b>Plugin 형태로 지원되지 않으니 유의하시기 바랍니다.<b> <br>
+> 다음의 가이드를 준수한 샘플 프로젝트를 경로를 참고 하시여 개발에 적용하시길 바랍니다. [[Sample Guide]](https://drive.google.com/file/d/1Q7k6ocFRsMrn7WjMnog6qWzFX8Mp3O5Z/view?usp=drive_link)
 
 ##  바로가기
 1. [build.gradle 설정](#chapter-1)
