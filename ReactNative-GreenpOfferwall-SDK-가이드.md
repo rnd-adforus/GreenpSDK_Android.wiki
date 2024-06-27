@@ -224,14 +224,14 @@ class MainApplication : Application(), ReactApplication {
 ## <small>1-2. iOS <a id="chapter-1-2"></a></small>
 ### (1) Installation 설정<a id="chapter-1-2-1"></a>
 ReactNative 프로젝트 Root > ios > Podfile 을 열고 의존성 설정을 추가하여 주십시오.
-- GreepPOfferwall SDK의 최소 iOS 지원 버전은 13.0 입니다. 
+- GreepPOfferwall SDK의 최소 iOS 지원 버전은 14.0 입니다. 
  - 타겟 모듈 내의 설정에서 use_react_native! 선언 부 상단에 use_framework! 선언과 함께  GreenpOfferwall SDK pod 의존성을 작성 합니다.
 - 라이브러리의 표준화된 호환성 보장을 위해  post_install 내에 BUILD_LIBRARY_FOR_DISTRIBUTION 설정을 추가합니다.
 
 수정된 Podfile을 저장하고, ios 경로에서 터미널 명령으로 pod update 와 pod install 명령으로 프로젝트 내에 의존성을 적용합니다.
 
 ```ruby
-platform :ios, '13.0' 
+platform :ios, '14.0' 
 ''' 중략 '''
 target 'YourProject' do
   config = use_native_modules!
