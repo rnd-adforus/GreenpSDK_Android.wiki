@@ -13,7 +13,7 @@ Greenp Offerwall Android v3 For Extend은 그린피 오퍼월 광고와 구글 �
 
 **_구글 광고 송출을 위한 운영 프로세스를 선 진행해 주시길 바랍니다._**<br>[GreenPOfferwall + Google 통합 MCM 가이드](https://www.notion.so/Greenp-Google-MCM-59a57e636bbc411d90c14918d1bc8de8)<br>
 
-![그린피 오퍼월 통합 내 구글 광고](https://i.imgur.com/hY5rrWh.png)
+![그린피 오퍼월 통합 내 구글 광고](https://i.imgur.com/o6phMzJ.png)
 
 ## 1. build.gradle 설정 <a id="chapter-1"></a>
 build.gradle 파일에 아래의 내용을 추가합니다.
