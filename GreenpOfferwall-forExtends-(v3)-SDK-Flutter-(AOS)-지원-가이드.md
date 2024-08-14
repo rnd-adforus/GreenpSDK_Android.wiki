@@ -28,7 +28,7 @@ rootProject.allprojects {
 dependencies {
     ...
      // 가이드 문서 내 최신버전 참고
-    implementation 'com.adforus.sdk:greenp_v3:3.2.0.0-UAD' 
+    implementation 'com.adforus.sdk:greenp_v3:3.4.0.0-UAD' 
 }
 ```
 
