@@ -42,7 +42,7 @@ ReactNative 프로젝트 > android > app > build.gradle 을 열고 의존성 목
 dependencies {
     ...
      // 가이드 문서 내 최신버전 참고
-    implementation 'com.adforus.sdk:greenp_v3:3.4.0.0-UAD'
+    implementation 'com.adforus.sdk:greenp_v3:3.4.2.0-UAD'
 }
 ```
 ### (2) AndroidManifest.xml 설정<a id="chapter-1-1-2"></a>
