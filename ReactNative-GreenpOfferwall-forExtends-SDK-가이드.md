@@ -3,6 +3,7 @@
 [ReactNative - GreenpOfferwall SDK  forExtends Sample](https://drive.google.com/file/d/1NFZrH6nB_OEEKr5gt2cVTrso0yD9uthA/view?usp=drive_link)
 
 ##  바로가기
+0. [ReactNative Greenp Offerwall v3 For Extend](#chapter-0)
 1. [platform 별 초기 세팅](#chapter-1)<br>
     1-1 [AOS](#chapter-1-1)<br> 
 	(1) [build.gradle 설정](#chapter-1-1-1)<br>
@@ -16,6 +17,14 @@
 2. [SDK 초기화](#chapter-2)
 3. [SDK 사용법](#chapter-3)
 4. [콜백 URL 파라미터 설정](#chapter-4)
+
+## 0. ReactNative Greenp Offerwall v3 For Extend
+Greenp Offerwall Android v3 For Extend은 그린피 오퍼월 광고와 구글 광고(배너, 전면, 리워드, 네이티브)를 모두 지원 받을 수 있는 통합 SDK 서비스입니다.
+그린피 오퍼월 내에서도 다음과 같이 구글 광고가 지원됩니다. <br>
+
+**_구글 광고 송출을 위한 운영 프로세스를 선 진행해 주시길 바랍니다._**<br>[GreenPOfferwall + Google 통합 MCM 가이드](https://www.notion.so/Greenp-Google-MCM-59a57e636bbc411d90c14918d1bc8de8)<br>
+
+![그린피 오퍼월 통합 내 구글 광고](https://i.imgur.com/o6phMzJ.png)
 
 ## 1. Platform 별 초기 세팅 <a id="chapter-1"></a>
 ## 1-1. AOS<a id="chapter-1-1"></a> 
