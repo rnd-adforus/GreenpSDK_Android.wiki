@@ -16,6 +16,9 @@ allprojects {
         maven {
             url "https://nexus.adforus.com/repository/greenp/"
         }
+        maven { // Optional - 오퍼월 내 구글 광고를 사용하시려면 작성 해주세요!
+            url 'https://artifact.bytedance.com/repository/pangle/'
+        }
     }
 }
 ```
@@ -25,7 +28,9 @@ allprojects {
 dependencies {
     ...
      // 가이드 문서 내 최신버전 참고
-    implementation 'com.adforus.sdk:greenp_v3:3.4.2'
+    implementation 'com.adforus.sdk:greenp_v3:3.5.0'
+    implementation 'com.adforus.sdk:adsu:1.1.0' // Optional - 오퍼월 내 구글 광고를 사용하시려면 작성 해주세요!
+
 }
 ```
 
@@ -75,6 +80,8 @@ SDK를 사용할 수 없습니다.
 ### init 호출
 
 앱의 최초 실행 부분에서 SDK 를 초기화 합니다. ( ex. Application, MainActivity 등 )
+3.5.0 v 이상부터 appCode를 복수로 사용하여 여러 곳에 오퍼월을 게제 할 수 있습니다.
+복수의 오퍼월을 부를때에는 GreenpReward의 static 함수가 init이 아닌 instance 함수 initialize를 사용합니다.
 ```java
 /**
 * @params
@@ -83,7 +90,15 @@ SDK를 사용할 수 없습니다.
 *   - String appUid( 매체사 유저 아이디 )
 *   - OnGreenpRewardListener listener
 * */
-GreenpReward.init(Context context, String appCode, String appUid, GreenpReward.OnGreenpRewardListener listener);
+// 단일 오퍼월 사용 시
+GreenpReward.init(Context context, String appCode, String appUid, GreenpReward.OnGreenpRewardListener listener); 
+
+또는
+
+// 복수 오퍼월 사용 시
+GreenpReward greenpReward = new GreenpReward()
+greenpReward.initialize(Context context, String appCode, String appUid, GreenpReward.OnGreenpRewardListener listener);
+
 ```
 ※ 유저 구분값 생성 규칙
 1. 각각의 유저별 고유한 값을 이용해야 합니다.
@@ -105,8 +120,17 @@ public void onResult(boolean result, String msg){ ... }
 ### OfferwallBuilder
 
 OnGreenpRewardListener 를 통해 SDK 초기화에대한 성공을 리턴받으면 OfferwallBuilder 객체를 가져옵니다.
+(주의!!)3.5.0 v 이상부터 사용 가능한 복수의 오퍼월을 부를 때에는 GreenpReward의 static 함수 getOfferwallBuilder()이 아닌 instance 함수인 createOfferwallBuilder()으로 객체를 가져와야 합니다. OfferwallBuilder 객체는 오퍼월 Activity와 fragment를 부르는데 사용됩니다
 ```java
-OfferwallBuilder builder = GreenpReward.getOfferwallBuilder();
+// 단일 오퍼월 호출시
+OfferwallBuilder builder = GreenpReward.getOfferwallBuilder(); 
+
+또는
+
+//복수 오퍼월 호출시
+OfferwallBuilder builder = greenpReward.createOfferwallBuilder(); 
+
+
 //필요한 경우 매체 고유키를 등록합니다. ( 광고 참여에 대한 postback 전송 시 전달될 리퍼러 )
 builder.setAppUniqKey(String appUniqKey);
 //GreenpReward.getOfferwallBuilder().setAppUniqKey(String appUniqKey);
@@ -126,40 +150,25 @@ Greenp Offerwall Activity 를 호출합니다.
 builder.showOfferwall(Activity activity);
 ```
 
-### 배너 호출
+### Fragement 호출
+Fragment 형태의 뷰를 호출합니다.
 
-Activity가 아닌 띠, native, popup 형태의 배너를 이용하고자 하는 경우 호출합니다.
-
-#### 배너 요청 함수
+#### Fragment 요청 함수
 ```java
 /**
 * @params
 *   - Activity activity
-*   - int bannerType ( 배너 형태 - OfferwallBuilder.BANNER_320x50, OfferwallBuilder.BANNER_POPUP, 
-*      OfferwallBuilder.BANNER_MINI, OfferwallBuilder.BANNER_FRAGMENT )
+*   - int bannerType ( OfferwallBuilder.BANNER_FRAGMENT )
 *   - OnRequestBannerListener listener
 * */
 builder.requestBanner(Activity activity, int bannerType, OfferwallBuilder.OnRequestBannerListener listener);
 ```
 
-#### 배너 요청 결과 함수
-```java
-/**
-* @params
-*   - boolean result
-*   - String errMsg (실패 시 에러 메시지 )
-*   - GreenpBanner banner ( 배너정보 클래스 )
-* */
-interface OnRequestBannerListener.onResult(boolean result, String errMsg, GreenpBanner banner)
-```
-
-#### 배너 요청 결과로 전달받은 GreenpBanner class
+#### 요청 결과로 전달받은 GreenpBanner class
 ```java
 /**
 * @method
-*   - View getView() ( 띠, 미니배너 요청 시 배너 view를 반환 )
 *   - View getFragment() ( 오퍼월 Fragment 요청 시 Fragement 를 반환 )
-*   - void showPopupBanner ( popup 배너 요청 시 팝업배너 호출 )
 * */
 class GreenpBanner
 ```
