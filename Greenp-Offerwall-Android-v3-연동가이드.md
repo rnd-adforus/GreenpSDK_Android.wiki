@@ -7,7 +7,11 @@
 6. [콜백 URL 파라미터 설정](#chapter-6)
 
 ## 1. build.gradle 설정 <a id="chapter-1"></a>
-build.gradle 파일에 아래의 내용을 추가합니다.
+build.gradle 파일에 아래의 내용을 추가합니다. <br>
+3.5.0이상 버전 부터 오퍼월 UI 내 Google Admob 광고를 게시 되도록 설정을 추가 할 수 있습니다. <br>
+오퍼월 UI 내에 Admob 광고는 Admob Mediation Adapter SDK 중 일부를 포함합니다. <br>
+Admob 광고 게시를 위해 프로젝트 레벨의 build script 내에 Google Admob Mediation 관련 repositories를 작성해주세요.<br>
+ 
 [Project script]
 ```groovy
 allprojects {
@@ -23,8 +27,16 @@ allprojects {
 }
 ```
 
+3.5.0이상 버전 부터는 viewBinding 옵션을 필수로 요구합니다. 다음과 같이 viewBinding 옵션을 true로 설정하여 주세요 <br>
+오퍼월 내 Google Admob 광고 게시를 위해서는 ADSU SDK를 의존성 목록에 추가 하여주세요.<br> 
 [Module script]
 ```groovy
+android {
+    viewBinding{
+        enabled = true
+    }
+}
+
 dependencies {
     ...
      // 가이드 문서 내 최신버전 참고
@@ -36,8 +48,7 @@ dependencies {
 
 
 ##  2. AndroidManifest.xml 설정 <a id="chapter-2"></a>
-개인 식별과 리워드 적립을 위해 아래의 권한이 필요합니다. 권한 설정이 되지 않는 경우
-SDK를 사용할 수 없습니다.
+개인 식별과 리워드 적립을 위해 아래의 권한이 필요합니다. 권한 설정이 되지 않는 경우 SDK를 사용할 수 없습니다.
 ```xml
 <uses-permission android:name="android.permission.INTERNET"/> 
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/> 
@@ -81,7 +92,7 @@ SDK를 사용할 수 없습니다.
 
 앱의 최초 실행 부분에서 SDK 를 초기화 합니다. ( ex. Application, MainActivity 등 )<br>
 (주의!!)3.5.0 v 이상부터 appCode를 복수로 사용하여 여러 곳에 오퍼월을 게제 할 수 있습니다. <br>
-복수의 오퍼월을 부를때에는 GreenpReward의 static 함수가 init이 아닌 instance 함수 initialize를 사용합니다. 
+복수의 오퍼월을 부를 때에는 GreenpReward의 static 함수가 init이 아닌 GreenpReward의 instance 함수 <b>initialize</b>를 사용합니다. <br>
 ```java
 /**
 * @params
@@ -118,9 +129,9 @@ public void onResult(boolean result, String msg){ ... }
 ```
 
 ### OfferwallBuilder
-
+OfferwallBuilder 객체는 오퍼월 Activity와 fragment를 부르는데 사용됩니다. <br>
 OnGreenpRewardListener 를 통해 SDK 초기화에대한 성공을 리턴받으면 OfferwallBuilder 객체를 가져옵니다. <br>
-(주의!!)3.5.0 v 이상부터 사용 가능한 복수의 오퍼월을 부를 때에는 GreenpReward의 static 함수 getOfferwallBuilder()이 아닌 instance 함수인 createOfferwallBuilder()으로 객체를 가져와야 합니다.  <br> OfferwallBuilder 객체는 오퍼월 Activity와 fragment를 부르는데 사용됩니다
+(주의!!)3.5.0 v 이상부터 사용 가능한 복수의 오퍼월을 부를 때에는 GreenpReward의 static 함수 getOfferwallBuilder()이 아닌 GreenpReward의 instance 함수인 createOfferwallBuilder()으로 객체를 가져와야 합니다.  <br> 
 ```java
 // 단일 오퍼월 호출시
 OfferwallBuilder builder = GreenpReward.getOfferwallBuilder(); 
@@ -170,7 +181,6 @@ builder.requestBanner(Activity activity, int bannerType, OfferwallBuilder.OnRequ
 * @method
 *   - View getFragment() ( 오퍼월 Fragment 요청 시 Fragement 를 반환 )
 * */
-class GreenpBanner
 ```
 
 ## 6. 파라미터 콜백 설정 <a id="chapter-6"></a>
