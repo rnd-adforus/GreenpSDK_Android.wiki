@@ -31,15 +31,24 @@ allprojects {
         maven{
             url 'https://nexus.adforus.com/repository/greenp/'
         }
+        maven { // Optional - 오퍼월 내 구글 광고를 사용하시려면 작성 해주세요!
+            url 'https://artifact.bytedance.com/repository/pangle/'
+        }
     }
 }
 ```
 ReactNative 프로젝트 > android > app > build.gradle 을 열고 의존성 목록을 추가합니다.
 ```groovy
+android {
+    viewBinding{
+        enabled = true
+    }
+}
 dependencies {
     ...
      // 가이드 문서 내 최신버전 참고
     implementation 'com.adforus.sdk:greenp_v3:3.5.1'
+    implementation 'com.adforus.sdk:adsu:1.1.0' // Optional - 오퍼월 내 구글 광고를 사용하시려면 작성 해주세요!
 }
 ```
 ### (2) AndroidManifest.xml 설정<a id="chapter-1-1-2"></a>
@@ -126,6 +135,10 @@ public class GreenpModule extends ReactContextBaseJavaModule {
         if(context != null) {
             if(reactContext.getCurrentActivity() == null) {
                 GreenpReward.init(context, appCode, userId, new GreenpReward.OnGreenpRewardListener() {
+                // 복수의 오퍼월을 게시 하기 위해서는 다음의 코드를 사용해주세요.
+                // GreepReward greenpReward = new GreewnpReward(); 
+                // greenpReward.initialize(Context context, String appCode, String appUid, GreenpReward.OnGreenpRewardListener listener);
+
                     @Override
                     public void onResult(boolean result, String msg) {
                         sendResult(result, msg, appCode);
@@ -133,6 +146,9 @@ public class GreenpModule extends ReactContextBaseJavaModule {
                 });
             }else {
                 GreenpReward.init(reactContext.getCurrentActivity(), appCode, userId, new GreenpReward.OnGreenpRewardListener() {
+                // 복수의 오퍼월을 게시 하기 위해서는 다음의 코드를 사용해주세요.
+                // GreepReward greenpReward = new GreewnpReward(); 
+                // greenpReward.initialize(Activity activity, String appCode, String appUid, GreenpReward.OnGreenpRewardListener listener);
                     @Override
                     public void onResult(boolean result, String msg) {
                         sendResult(result, msg, appCode);
@@ -146,6 +162,8 @@ public class GreenpModule extends ReactContextBaseJavaModule {
         if(this.callback != null ) {
             if(result) {
                 builder = GreenpReward.getOfferwallBuilder();
+                // 복수의 오퍼월을 게시 하기 위해서는 다음의 코드를 사용해주세요.
+                // builder = greenpReward.createOfferwallBuilder();
                 if(builder != null) {
                     builder.setAppUniqKey(appCode);
                 }
