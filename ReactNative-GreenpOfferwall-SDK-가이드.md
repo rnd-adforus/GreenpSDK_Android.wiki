@@ -47,8 +47,8 @@ android {
 dependencies {
     ...
      // 가이드 문서 내 최신버전 참고
-    implementation 'com.adforus.sdk:greenp_v3:3.5.1'
-    implementation 'com.adforus.sdk:adsu:1.1.0' // Optional - 오퍼월 내 구글 광고를 사용하시려면 작성 해주세요!
+    implementation 'com.adforus.sdk:greenp_v3:3.5.2'
+    implementation 'com.adforus.sdk:adsu:1.2.0' // Optional - 오퍼월 내 구글 광고를 사용하시려면 작성 해주세요!
 }
 ```
 ### (2) AndroidManifest.xml 설정<a id="chapter-1-1-2"></a>
@@ -86,6 +86,9 @@ ReactNative 프로젝트 > android > app > proguard-rules.pro 에 다음을 추�
 ```groovy
 -keep class com.adforus.sdk.greenp.v3.** { *; }
 -dontwarn com.adforus.sdk.greenp.v3.**
+
+-keep class com.adforus.sdk.adsu.** {*;}
+-dontwarn com.adforus.sdk.adsu.**
 ```
 ### (4) Native Interface 호출 필수 설정<a id="chapter-1-1-4"></a>
 ##### React-Native에서는 Android Native 코드 호출을 위해 NativeModule을 사용합니다. NativeModule사용을 위한 단계는 다음과 같습니다. 
