@@ -94,7 +94,7 @@ dependencies {
 ### init 호출
 
 앱의 최초 실행 부분에서 SDK 를 초기화 합니다. ( ex. Application, MainActivity 등 )<br>
-(주의!!)3.5.0 v 이상부터 appCode를 복수로 사용하여 여러 곳에 오퍼월을 게제 할 수 있습니다. <br>
+(주의!!)3.5.0 v 이상부터 복수의 appCode를 사용하여 여러 곳에 오퍼월을 게제 할 수 있습니다. <br>
 복수의 오퍼월을 부를 때에는 GreenpReward의 static 함수가 init이 아닌 GreenpReward의 instance 함수 <b>initialize</b>를 사용합니다. <br>
 ```java
 /**
