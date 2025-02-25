@@ -12,8 +12,13 @@
 
 ## 1. build.gradle 설정 <a id="chapter-1"></a>
 flutter 프로젝트 파일의 android 모듈 하위 app 레벨의 build.gradle 파일에 아래의 내용을 추가합니다.
+3.5.0이상 버전 부터 오퍼월 UI 내 Google Admob 광고를 게시 되도록 설정을 추가 할 수 있습니다. <br>
+오퍼월 UI 내에 Admob 광고는 Admob Mediation Adapter SDK 중 일부를 포함합니다. <br>
+Admob 광고 게시를 위해 프로젝트 레벨의 build script 내에 Google Admob Mediation 관련 repositories를 작성해주세요.<br>
+ 
+[Project script]
 ```groovy
-rootProject.allprojects {
+allprojects {
     repositories {
         ...
         maven {
@@ -24,11 +29,22 @@ rootProject.allprojects {
         }
     }
 }
+```
+
+3.5.0이상 버전 부터는 viewBinding 옵션을 필수로 요구합니다. 다음과 같이 viewBinding 옵션을 true로 설정하여 주세요 <br>
+오퍼월 내 Google Admob 광고 게시를 위해서는 ADSU SDK를 의존성 목록에 추가 하여주세요.<br> 
+[Module script]
+```groovy
+android {
+    viewBinding{
+        enabled = true
+    }
+}
 
 dependencies {
     ...
      // 가이드 문서 내 최신버전 참고
-    implementation 'com.adforus.sdk:greenp_v3:3.5.2' 
+    implementation 'com.adforus.sdk:greenp_v3:3.5.2'
     implementation 'com.adforus.sdk:adsu:1.2.0' // Optional - 오퍼월 내 구글 광고를 사용하시려면 작성 해주세요!
 
 }
