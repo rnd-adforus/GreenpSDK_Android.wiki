@@ -237,12 +237,12 @@ android:theme="@style/LaunchTheme"
         android:label="greenpsample"
         android:name="${applicationName}"
         android:usesCleartextTraffic="true"
-                                                // ⬅️ application 에 적용하기
-        android:icon="@mipmap/ic_launcher">
-        <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:theme="@style/LaunchTheme" // ⚠️ 기본 플러터 설정값 제거후 application으로 이동하기
+                                               // ⬅️ application 에 적용하기
+        android:icon="@mipmap/ic_launcher">    //  |
+        <activity                              //  |
+            android:name=".MainActivity"       //  |
+            android:exported="true"            //  |
+            android:theme="@style/LaunchTheme" //--| ⚠️ 기본 플러터 설정값 제거후 application으로 이동하기
             android:launchMode="singleTop"
             android:taskAffinity=""
 ```
