@@ -1,5 +1,5 @@
 > Flutter GreenpOfferwall forExtends (v3) SDK Flutter 지원 가이드는 Native로 개발되어 있는 GreenpOfferwallforExtends SDK를 Flutter에 연동하는 <b>개발 코드 작성 가이드<b> 입니다. <br><b>Plugin 형태로 지원되지 않으니 유의하시기 바랍니다.<b> <br>
-> 다음의 가이드를 준수한 샘플 프로젝트를 경로를 참고 하시여 개발에 적용하시길 바랍니다. [[Sample Guide]](https://drive.google.com/file/d/1XzbHtF8Ojz_Twe25M2PpAR8eEaG6PuOJ/view?usp=drive_link)
+> 다음의 가이드를 준수한 샘플 프로젝트를 경로를 참고 하시여 개발에 적용하시길 바랍니다. [[Sample Guide]](https://drive.google.com/file/d/1yAozkydDze6ADhEVK-WwkeUq5Y0QfNq2/view?usp=sharing)
 
 ##  바로가기
 1. [Flutter 프로젝트가 build.gradle로 구성된 경우](#chapter-1)
