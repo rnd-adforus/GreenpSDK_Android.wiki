@@ -348,6 +348,11 @@ _sdkHelper.initGreenpSDK(
 * 성공하면 onSuccess() 콜백이 실행됩니다.
 * 실패하면 onFailed(e) 콜백이 실행되며, _sdkStatus 값이 failedWithError로 변경됩니다.
 
+※ 유저 구분값 생성 규칙
+1. 각각의 유저별 고유한 값을 이용해야 합니다.
+2. 개인정보 및 ADID는 사용할 수 없습니다. ( 암호화 후 사용 가능 )
+3. 한글, 특수문자, 공백은 반드시 URL 인코딩 후 사용하셔야 합니다.
+
 ***
 
 ### 오퍼월 화면 이동 (navigateToOfferWall 메서드)
