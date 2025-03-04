@@ -190,6 +190,38 @@ Google Offerwall SDK를 사용하여 AdMob 광고를 표시하려면, AndroidMan
 }
 ```
 
+### app/build.gradle.kts 경우 Pro-guard 설정
+
+```
+    buildTypes {
+        release {
+         ...
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                file("proguard-rules.pro")
+            )
+        ...
+        }
+    }
+```
+
+### app/build.gradle 경우 Pro-guard 설정
+
+
+```
+    buildTypes {
+        release {
+         ...
+        minifyEnabled true
+        shrinkResources true
+        proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        ...
+        }
+    }
+```
+
 ## 5. AppCompatTheme 오류 경우 <a id="chapter-5"></a>
 ```
 E/AndroidRuntime(17535): java.lang.RuntimeException: Unable to start activity
