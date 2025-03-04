@@ -176,6 +176,18 @@ Google Offerwall SDK를 사용하여 AdMob 광고를 표시하려면, AndroidMan
 
 -keep class com.adforus.sdk.adsu.** {*;}
 -dontwarn com.adforus.sdk.adsu.**
+
+# Retrofit 2.X
+## https://square.github.io/retrofit/ ##
+
+-dontwarn retrofit2.**
+-keep class retrofit2.** { *; }
+-keepattributes Signature
+-keepattributes Exceptions
+
+-keepclasseswithmembers class * {
+    @retrofit2.http.* <methods>;
+}
 ```
 
 ## 5. AppCompatTheme 오류 경우 <a id="chapter-5"></a>
