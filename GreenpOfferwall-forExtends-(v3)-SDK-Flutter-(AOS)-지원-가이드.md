@@ -129,12 +129,62 @@ SDK를 사용할 수 없습니다.
 <application/>
 ``` 
 
+
 ## 4. Proguard 설정 <a id="chapter-4"></a>
 
 ```groovy
 -keep class com.adforus.sdk.greenp.v3.** { *; }
 -dontwarn com.adforus.sdk.greenp.v3.**
+
+-keep class com.adforus.sdk.adsu.** {*;}
+-dontwarn com.adforus.sdk.adsu.**
+
+# Retrofit 2.X
+## https://square.github.io/retrofit/ ##
+
+-dontwarn retrofit2.**
+-keep class retrofit2.** { *; }
+-keepattributes Signature
+-keepattributes Exceptions
+
+-keepclasseswithmembers class * {
+    @retrofit2.http.* <methods>;
+}
 ```
+
+### app/build.gradle.kts 경우 Pro-guard 설정
+
+```
+    buildTypes {
+        release {
+         ...
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                file("proguard-rules.pro")
+            )
+        ...
+        }
+    }
+```
+
+### app/build.gradle 경우 Pro-guard 설정
+
+
+```
+    buildTypes {
+        release {
+         ...
+        minifyEnabled true
+        shrinkResources true
+        proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        ...
+        }
+    }
+```
+
+***
 
 ## 5. AppCompatTheme 오류 경우 <a id="chapter-5"></a>
 ```
