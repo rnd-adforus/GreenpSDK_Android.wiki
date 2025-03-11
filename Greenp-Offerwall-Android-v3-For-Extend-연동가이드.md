@@ -1,3 +1,9 @@
+3.5.0 이상 Migration 안내
+[!3.5.0]이상 부터는 별도의 SDK로 분리되었던 GreenpOfferwall SDK AOS (v3) For Extend가
+GreenpOfferwall SDK AOS (v3) 와 함께 Dependency 추가 의존성으로 옵셔널하게 적용됩니다.!
+
+[3.5.0v 이상 신규 버전 가이드 이동하기](https://github.com/rnd-adforus/GreenpSDK_Android/wiki/Greenp-Offerwall-Android-v3-%EC%97%B0%EB%8F%99%EA%B0%80%EC%9D%B4%EB%93%9C)
+
 ##  바로가기
 0. [Greenp Offerwall Android v3 For Extend](#chapter-0)
 1. [build.gradle 설정](#chapter-1)
