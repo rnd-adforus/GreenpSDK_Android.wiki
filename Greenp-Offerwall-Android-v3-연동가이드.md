@@ -40,8 +40,8 @@ android {
 dependencies {
     ...
      // 가이드 문서 내 최신버전 참고
-    implementation 'com.adforus.sdk:greenp_v3:3.5.2'
-    implementation 'com.adforus.sdk:adsu:1.2.0' // Optional - 오퍼월 내 구글 광고를 사용하시려면 작성 해주세요!
+    implementation 'com.adforus.sdk:greenp_v3:3.5.3'
+    implementation 'com.adforus.sdk:adsu:1.2.1' // Optional - 오퍼월 내 구글 광고를 사용하시려면 작성 해주세요!
 
 }
 ```
@@ -55,7 +55,6 @@ dependencies {
 <uses-permission android:name="com.google.android.gms.permission.AD_ID"/> 
 <!-- CS 첨부파일 등록을 위해 외부 파일 접근권한이 필요합니다. api level에 따라 선택해서 선언해주세요. --> <!-- targetSdk 32 이하 --> 
 <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/> 
-<!-- targetSdk 33 이상 --> <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
 ```
 ### HTTP 트래픽 허용 관련
 그린피 SDK 에서는 HTTPS 를 사용하고 있지 않습니다. 따라서 SDK의 AndroidManifest.xml 을 통해 아래의 내용을 포함하고 있습니다.<br>
@@ -80,6 +79,7 @@ dependencies {
 ```
 
 ## 3. Proguard 설정 <a id="chapter-3"></a>
+-3.5.2 이하 버전은 다음의 Proguard 설정을 따라 주세요.
 
 ```groovy
 -keep class com.adforus.sdk.greenp.v3.** { *; }
@@ -87,6 +87,10 @@ dependencies {
 
 -keep class com.adforus.sdk.adsu.** {*;}
 -dontwarn com.adforus.sdk.adsu.**
+
+-keep class retrofit2.** { *; }  
+-keep class com.squareup.okhttp3.** { *; }  
+-keep class com.google.gson.** { *; }
 ```
 
 ## 4. SDK 초기화 <a id="chapter-4"></a>
