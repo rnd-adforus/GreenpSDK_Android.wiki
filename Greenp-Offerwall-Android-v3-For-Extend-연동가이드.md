@@ -1,9 +1,13 @@
-3.5.0 이상 Migration 안내
-[!3.5.0]이상 부터는 별도의 SDK로 분리되었던 GreenpOfferwall SDK AOS (v3) For Extend가
-GreenpOfferwall SDK AOS (v3) 와 함께 Dependency 추가 의존성으로 옵셔널하게 적용됩니다.!
 
-[3.5.0v 이상 신규 버전 가이드 이동하기](https://github.com/rnd-adforus/GreenpSDK_Android/wiki/Greenp-Offerwall-Android-v3-%EC%97%B0%EB%8F%99%EA%B0%80%EC%9D%B4%EB%93%9C)
+## 3.5.0 이상 Migration 안내
+### # [!3.5.0]이상 부터는 별도의 SDK로 분리되었던 GreenpOfferwall SDK AOS (v3) For Extend가
+### # GreenpOfferwall SDK AOS (v3) 와 함께 Dependency 추가 의존성으로 옵셔널하게 적용됩니다.!
 
+**[3.5.0v 이상 신규 버전 가이드 이동하기](https://github.com/rnd-adforus/GreenpSDK_Android/wiki/Greenp-Offerwall-Android-v3-%EC%97%B0%EB%8F%99%EA%B0%80%EC%9D%B4%EB%93%9C)**
+
+<details>
+<summary>이전 버전 가이드 보기</summary>
+## ## ********
 ##  바로가기
 0. [Greenp Offerwall Android v3 For Extend](#chapter-0)
 1. [build.gradle 설정](#chapter-1)
@@ -347,3 +351,7 @@ nativead_container.addView(uAdNative);
 |app_uid   |`string` |매체사에 보낸 유저 구분 값 (UserID) |
 |gp_key    |`int`    |전환 건에 대한 유니크 값 |
 |etc       |`int`    |referrer 값. 매체용 추가 정보(매체 uniq 클릭값 등) etc 대신 원하는 파라미터로 변경가능 |
+
+</details>
+
+
