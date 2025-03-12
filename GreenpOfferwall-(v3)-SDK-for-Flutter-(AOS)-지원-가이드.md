@@ -52,7 +52,7 @@ android {
 dependencies {
     ..
      // 가이드 문서 내 최신버전 참고
-    implementation 'com.adforus.sdk:greenp_v3:3.5.2'
+    implementation 'com.adforus.sdk:greenp_v3:3.5.3'
     implementation 'com.adforus.sdk:adsu:1.2.0' // Optional - 오퍼월 내 구글 광고를 사용하시려면 작성 해주세요!
     ..
 }
