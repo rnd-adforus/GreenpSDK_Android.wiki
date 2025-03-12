@@ -53,7 +53,7 @@ dependencies {
     ..
      // 가이드 문서 내 최신버전 참고
     implementation 'com.adforus.sdk:greenp_v3:3.5.3'
-    implementation 'com.adforus.sdk:adsu:1.2.0' // Optional - 오퍼월 내 구글 광고를 사용하시려면 작성 해주세요!
+    implementation 'com.adforus.sdk:adsu:1.2.1' // Optional - 오퍼월 내 구글 광고를 사용하시려면 작성 해주세요!
     ..
 }
 ```
@@ -97,7 +97,7 @@ dependencies {
     // 가이드 문서 내 최신버전 참고
     ..
     implementation("com.adforus.sdk:greenp_v3:3.5.3")
-    implementation("com.adforus.sdk:adsu:1.2.0") // Optional - 오퍼월 내 구글 광고를 사용하시려면 작성 해주세요!
+    implementation("com.adforus.sdk:adsu:1.2.1") // Optional - 오퍼월 내 구글 광고를 사용하시려면 작성 해주세요!
     ..
 }
 ```
@@ -143,11 +143,11 @@ SDK를 사용할 수 없습니다.
 
 ## Google Offerwall SDK 설정 (com.google.android.gms.ads.APPLICATION_ID)
 
-이 설정은 com.adforus.sdk:adsu:1.2.0을 추가한 경우에만 필수입니다.
+이 설정은 com.adforus.sdk:adsu:1.2.1을 추가한 경우에만 필수입니다.
 
 Google Offerwall SDK를 사용하여 AdMob 광고를 표시하려면, AndroidManifest.xml에 AdMob Application ID를 추가해야 합니다, 
 이 설정을 하지 않으면 앱이 실행되지 않습니다.
-만약 com.adforus.sdk:adsu:1.2.0을 추가하지 않았다면, 이 설정은 필요하지 않습니다.
+만약 com.adforus.sdk:adsu:1.2.1을 추가하지 않았다면, 이 설정은 필요하지 않습니다.
 
 ```xml
 <application
