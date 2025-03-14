@@ -78,6 +78,23 @@ dependencies {
 <domain includeSubdomains="true">adboost.co.kr</domain>
 ```
 
+### (Optional)Google Admob APPLICATION_ID 작성
+<details>
+<summary>더 보기</summary>
+Google Offerwall SDK를 사용하여 AdMob 광고를 표시하려면, AndroidManifest.xml에 AdMob Application ID를 추가해야 합니다. <br>
+이 설정을 하지 않으면 앱이 실행되지 않습니다. 앱 마다 고유한 APPLICATION_ID의 value 값은 애드포러스 플랫폼 3팀에 문의하여주세요.
+
+```xml
+<application> 
+
+   <meta-data
+    android:name="com.google.android.gms.ads.APPLICATION_ID"
+    android:value="ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy"/>
+	... 
+<application/>
+```
+</details>
+
 ## 3. Proguard 설정 <a id="chapter-3"></a>
 -3.5.2 이하 버전은 다음의 Proguard 설정을 따라 주세요.
 
