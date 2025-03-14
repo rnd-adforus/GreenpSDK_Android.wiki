@@ -81,8 +81,8 @@ dependencies {
 ### (Optional)Google Admob APPLICATION_ID 작성
 <details>
 <summary>더 보기</summary>
-Google Offerwall SDK를 사용하여 AdMob 광고를 표시하려면, AndroidManifest.xml에 AdMob Application ID를 추가해야 합니다. <br>
-이 설정을 하지 않으면 앱이 실행되지 않습니다. 앱 마다 고유한 APPLICATION_ID의 value 값은 애드포러스 플랫폼 3팀에 문의하여주세요.
+오퍼월 내 AdMob 광고를 표시하려면, AndroidManifest.xml에 AdMob Application ID를 추가해야 합니다. <br>
+앱 마다 고유한 APPLICATION_ID의 value 값은 애드포러스 플랫폼 3팀에 문의하여주세요.
 
 ```xml
 <application> 
