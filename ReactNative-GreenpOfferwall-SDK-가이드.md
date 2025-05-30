@@ -258,7 +258,8 @@ target 'YourProject' do
   config = use_native_modules!
   
   use_frameworks!
-  pod 'GreenPOfferWall', '3.4.0'
+  pod 'GreenPOfferWall', '3.5.2'
+  #  pod 'UAdKit', '1.2.0' #Optional - 오퍼월 내 구글 광고를 사용하시는 경우 추가해주세요.
   
   use_react_native!(
     :path => config[:reactNativePath],
