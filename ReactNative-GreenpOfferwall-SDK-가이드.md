@@ -294,6 +294,49 @@ end
 <br>http 통신 예외처리<br>
 <img width="1234" alt="통신 예외 처리" src="https://i.imgur.com/yabCEZF.png">
 
+
+
+## BuildSettings
+GreenPOffewall SDK는 Dynamic Framework로 라이브러리 파일이 런타임으로 로딩 되도록 하는 방식을 취하고 있습니다. Dynamic Framework는 SDK를 의존하여 늘어나는 앱 용량을 대폭 축소합니다. 다음의 RUN_PATH, LINK_FRAMEWORK 설정을 추가하여주세요.
+
+### RUN_PATH 
+Dynamic Framework를 로딩할 경로를 설정합니다 . TARGETS > BuildSettings > Linking - General > Runpath Search Paths의 값 확인하여 동일한 path가 없다면 추가해 주세요. 
+<table>
+<th> copy values </th>
+<th>Build Settings Example</th>
+<tr>
+<td>
+<code>/usr/lib/swift</code> <br>
+<code>@executable_path/Frameworks</code><br>
+<code>@loader_path/Frameworks</code>
+</td>
+<td>
+<img alt="run_path" src="https://i.imgur.com/4sncUYS.png">
+</td>
+</tr>
+</table>
+
+### LINK_FRAMEWORK
+Dynamic Framework를 링킹할 경로를 설정합니다 .  TARGETS > BuildSettings > Linking - General > Other Linker Flags의 값 확인하여 동일한  flag가 없다면 추가해 주세요. 
+
+<table>
+<th> copy values </th>
+<th>Build Settings Example</th>
+<tr>
+<td>
+<code>-framework
+"GreenpOfferwall"</code> <br><br>
+<small><small>Optional - 오퍼월 내 구글 광고 사용시에만 추가 적용</small></small> <br>
+<code>-framework
+"UAdFramework"</code><br>
+</td>
+<td>
+<img alt="run_path" src="https://i.imgur.com/5iVEko3.png">
+</td>
+</tr>
+</table>
+<br>
+
 ### (3)  Native Interface 호출 필수 설정 <a id="chapter-1-2-3"></a>
 ##### React-Native에서는 iOS Native 코드 호출을 위해 NativeModule을 사용합니다. NativeModule사용을 위한 단계는 다음과 같습니다. 
  - RCTBridgeModule swift 클래스 구현 ( ReactNative 프로젝트 Root > ios > 프로젝트 디렉토리 )
