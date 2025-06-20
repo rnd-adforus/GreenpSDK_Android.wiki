@@ -31,9 +31,6 @@ allprojects {
         maven{
             url 'https://nexus.adforus.com/repository/greenp/'
         }
-        maven { // Optional - 오퍼월 내 구글 광고를 사용하시려면 작성 해주세요!
-            url 'https://artifact.bytedance.com/repository/pangle/'
-        }
     }
 }
 ```
@@ -47,8 +44,7 @@ android {
 dependencies {
     ...
      // 가이드 문서 내 최신버전 참고
-    implementation 'com.adforus.sdk:greenp_v3:3.5.7'
-    implementation 'com.adforus.sdk:adsu:1.2.2' // Optional - 오퍼월 내 구글 광고를 사용하시려면 작성 해주세요!
+    implementation 'com.adforus.sdk:greenp_v3:3.5.9'
 }
 ```
 ### (2) AndroidManifest.xml 설정<a id="chapter-1-1-2"></a>
