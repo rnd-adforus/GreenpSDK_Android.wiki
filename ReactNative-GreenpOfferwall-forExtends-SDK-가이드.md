@@ -51,7 +51,9 @@ ReactNative 프로젝트 > android > app > build.gradle 을 열고 의존성 목
 dependencies {
     ...
      // 가이드 문서 내 최신버전 참고
-    implementation 'com.adforus.sdk:greenp_v3:3.4.2.0-UAD'
+    implementation 'com.adforus.sdk:greenp_v3:3.5.9'
+    implementation 'com.adforus.sdk:adsu:1.2.2'
+    
 }
 ```
 ### (2) AndroidManifest.xml 설정<a id="chapter-1-1-2"></a>
@@ -259,8 +261,9 @@ target 'YourProject' do
   config = use_native_modules!
   
   use_frameworks!
-  pod 'GreenPOfferWallExs', '3.4.0.0'
-  
+  pod 'GreenPOfferWallExs', '3.5.2'
+  pod 'UAdKit', '1.2.0'
+
   use_react_native!(
     :path => config[:reactNativePath],
     # An absolute path to your application root.
