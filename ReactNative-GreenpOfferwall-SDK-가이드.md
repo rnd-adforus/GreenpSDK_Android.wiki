@@ -56,8 +56,6 @@ ReactNative 프로젝트 > android > app > src > main > AndroidManifest.xml 파�
 <!-- CS 첨부파일 등록을 위해 외부 파일 접근권한이 필요합니다. api level에 따라 선택해서 선언해주세요. -->  
 <!-- targetSdk 32 이하 -->  
 <uses-permission android:name=“android.permission.READ_EXTERNAL_STORAGE”/>  
-<!-- targetSdk 33 이상 -->  
-<uses-permission android:name=“android.permission.READ_MEDIA_IMAGES”/>
 ```
 <b>[HTTP 트래픽 허용 관련]</b>
 그린피 SDK 에서는 HTTPS 를 사용하고 있지 않습니다. 따라서 SDK의 AndroidManifest.xml 을 통해 아래의 내용을 포함하고 있습니다.<br>
