@@ -51,8 +51,8 @@ ReactNative 프로젝트 > android > app > build.gradle 을 열고 의존성 목
 dependencies {
     ...
      // 가이드 문서 내 최신버전 참고
-    implementation 'com.adforus.sdk:greenp_v3:3.5.9'
-    implementation 'com.adforus.sdk:adsu:1.2.2'
+    implementation 'com.adforus.sdk:greenp_v3:4.0.0'
+    implementation 'com.adforus.sdk:adsu:1.2.2' 
     
 }
 ```
