@@ -52,7 +52,7 @@ dependencies {
     ...
      // 가이드 문서 내 최신버전 참고
     implementation 'com.adforus.sdk:greenp_v3:4.0.0'
-    implementation 'com.adforus.sdk:adsu:1.2.2' 
+    implementation 'com.adforus.sdk:adsu:1.3.1' 
     
 }
 ```
