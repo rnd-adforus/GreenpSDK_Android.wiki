@@ -41,7 +41,7 @@ dependencies {
     ...
      // 가이드 문서 내 최신버전 참고
     implementation 'com.adforus.sdk:greenp_v4:4.0.0'
-    implementation 'com.adforus.sdk:adsu:1.2.2' // Optional - 오퍼월 내 구글 광고를 사용하시려면 작성 해주세요!
+    implementation 'com.adforus.sdk:adsu:1.3.1' // Optional - 오퍼월 내 구글 광고를 사용하시려면 작성 해주세요!
 
 }
 ```
