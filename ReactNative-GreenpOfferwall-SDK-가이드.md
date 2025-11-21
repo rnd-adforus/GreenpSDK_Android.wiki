@@ -81,8 +81,6 @@ ReactNative 프로젝트 > android > app > proguard-rules.pro 에 다음을 추�
 -keep class com.adforus.sdk.greenp.v3.** { *; }
 -dontwarn com.adforus.sdk.greenp.v3.**
 
--keep class com.adforus.sdk.adsu.** {*;}
--dontwarn com.adforus.sdk.adsu.**
 ```
 ### (4) Native Interface 호출 필수 설정<a id="chapter-1-1-4"></a>
 ##### React-Native에서는 Android Native 코드 호출을 위해 NativeModule을 사용합니다. NativeModule사용을 위한 단계는 다음과 같습니다. 
