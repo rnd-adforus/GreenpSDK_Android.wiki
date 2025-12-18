@@ -76,7 +76,7 @@ ReactNative 프로젝트 > android > app > src > main > AndroidManifest.xml 파�
 <domain includeSubdomains="true">adboost.co.kr</domain>
 ```
 ### (3) Proguard 설정<a id="chapter-1-1-3"></a>
-ReactNative 프로젝트 > android > app > proguard-rules.pro 에 다음을 추가하여 난독화 시 구현에 필요한 인터페이스의 난독화가 되지 않도록 설정해주세요.
+(3v 사용시)ReactNative 프로젝트 > android > app > proguard-rules.pro 에 다음을 추가하여 난독화 시 구현에 필요한 인터페이스의 난독화가 되지 않도록 설정해주세요.
 ```groovy
 -keep class com.adforus.sdk.greenp.v3.** { *; }
 -dontwarn com.adforus.sdk.greenp.v3.**
