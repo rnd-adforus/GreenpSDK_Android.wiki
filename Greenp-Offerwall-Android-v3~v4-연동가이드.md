@@ -68,8 +68,9 @@ dependencies {
     ... 
 <application/>
 ```
-앱의 보안을 위해 HTTP 프로토콜을 허용하지 않고자 하시는 경우 usesCleartextTraffic 을 false 로 변경 후 network_security_config.xml 에 아래의 도메인을 예외사항으로 추가해주세요.
-(허용이 필요한 도메인의 목록은 예고없이 추가/삭제 될 수 있습니다.)
+앱의 보안을 위해 HTTP 프로토콜을 허용하지 않고자 하시는 경우 usesCleartextTraffic 을 false 로 변경 후 network_security_config.xml 에 아래의 도메인을 예외사항으로 추가해주세요. (필수 허용이 필요한 도메인의 목록은 예고없이 추가/삭제 될 수 있습니다.) </br>
+> **⚠️ 주의 (Caution)**
+> 자사 지원 도메인을 사용하지 않는 이미지가 HTTP를 따르고 있는 경우 HTTP 차단 환경에서는 정상적으로 이미지 표현이 안될 수 있습니다. 
 
 [network_security_config.xml]
 ```xml
