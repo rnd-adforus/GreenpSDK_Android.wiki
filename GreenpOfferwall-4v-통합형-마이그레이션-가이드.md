@@ -29,8 +29,8 @@ android {
 dependencies {
     ...
      // 가이드 문서 내 최신버전 참고
-    implementation 'com.adforus.sdk:greenp_v4:4.1.0'
-    implementation 'com.adforus.sdk:adsu:2.1.1' // Admob Adapter
+    implementation 'com.adforus.sdk:greenp_v4:4.2.1'
+    implementation 'com.adforus.sdk:adsu:2.2.1' // Admob Adapter
     implementation 'com.adforus.sdk:upan:1.1.0' // Pangle Adapter
     implementation 'com.adforus.sdk:cubex:1.3.0' // CubeX Adapter(Adforus ORTB)
 }
