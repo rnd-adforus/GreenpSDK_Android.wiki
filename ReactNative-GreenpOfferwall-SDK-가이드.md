@@ -44,7 +44,7 @@ android {
 dependencies {
     ...
      // 가이드 문서 내 최신버전 참고
-    implementation 'com.adforus.sdk:greenp_v4:4.0.1'
+    implementation 'com.adforus.sdk:greenp_v4:4.2.1'
 }
 ```
 ### (2) AndroidManifest.xml 설정<a id="chapter-1-1-2"></a>
