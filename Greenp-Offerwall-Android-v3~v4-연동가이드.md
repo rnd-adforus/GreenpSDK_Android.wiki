@@ -44,8 +44,16 @@ dependencies {
     ...
      // 가이드 문서 내 최신버전 참고
     implementation 'com.adforus.sdk:greenp_v4:4.2.2'
-    implementation 'com.adforus.sdk:adsu:2.2.1' // Optional - 오퍼월 내 구글 광고를 사용하시려면 작성 해주세요!
 
+     /**
+     * Adforus Offerwall 네트워크 광고 SDK (Optional)
+     * - adsu: AdMob 광고
+     * - upan: Pangle 광고
+     * - cubex: 자사 RTB Exchanger
+     */
+    implementation 'com.adforus.sdk:adsu:2.2.1'
+    implementation 'com.adforus.sdk:upan:1.2.1' 
+    implementation 'com.adforus.sdk:cubex:1.3.0'
 }
 ```
 
