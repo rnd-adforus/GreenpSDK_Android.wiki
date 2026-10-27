@@ -260,8 +260,8 @@ target 'YourProject' do
   config = use_native_modules!
   
   use_frameworks!
-  pod 'GreenPOfferWall', '4.3.2' #Required
-  pod 'UAdKit', '2.6.3' #Optional (Admob)
+  pod 'GreenPOfferWall', '4.3.2'
+  pod 'UAdKit', '2.6.3'
 
   use_react_native!(
     :path => config[:reactNativePath],
