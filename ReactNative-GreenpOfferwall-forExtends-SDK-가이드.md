@@ -41,7 +41,7 @@ allprojects {
             url 'https://nexus.adforus.com/repository/greenp/'
         }
         maven{
-            url 'https://artifact.bytedance.com/repository/pangle/'  
+            url 'https://nexus.adforus.com/repository/cubid/'
         }
     }
 }
@@ -51,9 +51,8 @@ ReactNative 프로젝트 > android > app > build.gradle 을 열고 의존성 목
 dependencies {
     ...
      // 가이드 문서 내 최신버전 참고
-    implementation 'com.adforus.sdk:greenp_v4:4.2.1'
-    implementation 'com.adforus.sdk:adsu:2.2.1' 
-    
+    implementation 'com.adforus.sdk:greenp_v4:4.3.2'
+    implementation 'com.adforus.sdk:adsu:2.3.0' 
 }
 ```
 ### (2) AndroidManifest.xml 설정<a id="chapter-1-1-2"></a>
@@ -261,8 +260,8 @@ target 'YourProject' do
   config = use_native_modules!
   
   use_frameworks!
-  pod 'GreenPOfferWallExs', '4.2.1'
-  pod 'UAdKit', '2.5.1'
+  pod 'GreenPOfferWall', '4.3.2' #Required
+  pod 'UAdKit', '2.6.3' #Optional (Admob)
 
   use_react_native!(
     :path => config[:reactNativePath],
