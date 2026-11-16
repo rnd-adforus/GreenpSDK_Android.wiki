@@ -43,7 +43,7 @@ android {
 dependencies {
     ...
      // 가이드 문서 내 최신버전 참고
-    implementation 'com.adforus.sdk:greenp_v4:4.3.2'
+    implementation 'com.adforus.sdk:greenp_v4:4.3.4'
 
      /**
      * Adforus Offerwall 네트워크 광고 SDK (Optional)
